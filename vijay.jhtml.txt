@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hollow Square Pattern</title>
+  <style>
+    body {
+      font-family: monospace;
+      background-color: #f0f0f0;
+      padding: 20px;
+    }
+    .pattern {
+      white-space: pre;
+      background: white;
+      display: inline-block;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Hollow Square Pattern</h2>
+
+<div class="pattern" id="patternOutput"></div>
+
+<script>
+  function generateHollowSquare(n) {
+    let pattern = '';
+
+    for (let i = 1; i <= n; i++) {
+      for (let j = 1; j <= n; j++) {
+        if (i === 1 || i === n || j === 1 || j === n) {
+          pattern += '* ';
+        } else {
+          pattern += '  ';
+        }
+      }
+      pattern += '\n';
+    }
+
+    return pattern;
+  }
+
+  const size = 6; // Change this to any size you want
+  document.getElementById('patternOutput').innerText = generateHollowSquare(size);
+</script>
+
+</body>
+</html>
